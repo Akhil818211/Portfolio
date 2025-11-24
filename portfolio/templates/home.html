@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .hero { background: #2c3e50; color: white; padding: 100px 0; text-align: center; }
+        .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="container">
+            <h1>{{ name }}</h1>
+            <h3>{{ role }}</h3>
+            <p class="lead">{{ summary }}</p>
+            <a href="mailto:{{ socials.email }}" class="btn btn-warning mt-3">Hire Me</a>
+            <a href="{{ socials.github }}" class="btn btn-outline-light mt-3">GitHub</a>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        
+        <h2 class="mb-4">Technical Skills</h2>
+        <div class="row mb-5">
+            <div class="col">
+                {% for skill in skills %}
+                    <span class="badge bg-primary p-2 m-1" style="font-size: 1rem;">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <h2 class="mb-4">Experience</h2>
+        {% for job in experience %}
+        <div class="card mb-3 p-4">
+            <h4>{{ job.role }} @ {{ job.company }}</h4>
+            <p class="text-muted">{{ job.time }}</p>
+            <p>{{ job.details }}</p>
+        </div>
+        {% endfor %}
+
+        <h2 class="mb-4">Projects</h2>
+        <div class="row">
+            {% for project in projects %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ project.name }}</h5>
+                        <p class="card-text">{{ project.desc }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 bg-dark text-white">
+        <p>&copy; 2025 {{ name }}. Built with Django & Bootstrap.</p>
+    </footer>
+
+</body>
+</html>
